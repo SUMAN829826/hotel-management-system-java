@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hotel Management System</title>
+  <style>
+    body { font-family: Arial; max-width: 650px; margin: 30px auto; padding: 20px; background: #f4f4f9; }
+    .card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    input, button { padding: 8px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+    button { background: #007bff; color: white; border: none; cursor: pointer; font-weight: bold; }
+    .checkout-btn { background: #28a745; }
+  </style>
+</head>
+<body>
+  <h2>Hotel Management System</h2>
+
+  <div class="card">
+    <h3>Room Rates</h3>
+    <p>Room 101 - Standard (Rs. 1500/night)</p>
+    <p>Room 102 - Deluxe (Rs. 2500/night)</p>
+    <p>Room 103 - Suite (Rs. 4000/night)</p>
+  </div>
+
+  <div class="card">
+    <h3>Book a Room</h3>
+    <input id="name" placeholder="Guest Name" />
+    <input id="room" placeholder="Room Number (101, 102, 103)" />
+    <input id="days" type="number" placeholder="Number of Days" />
+    <button onclick="book()">Book Room</button>
+    <p id="bookMsg" style="color: green; font-weight: bold;"></p>
+  </div>
+
+  <div class="card">
+    <h3>Checkout & Bill</h3>
+    <input id="outRoom" placeholder="Room Number to Checkout (101, 102, 103)" />
+    <input id="outDays" type="number" placeholder="Stayed Days" />
+    <button class="checkout-btn" onclick="checkout()">Generate Bill</button>
+    <p id="billMsg" style="color: #111; font-weight: bold;"></p>
+  </div>
+
+  <script>
+    const rates = { "101": 1500, "102": 2500, "103": 4000 };
+    const bookings = {};
+
+    function book() {
+      let name = document.getElementById('name').value.trim();
+      let room = document.getElementById('room').value.trim();
+      let days = parseInt(document.getElementById('days').value, 10);
+      if (!name || !rates[room] || !days || days < 1) {
+        document.getElementById('bookMsg').style.color = "red";
+        document.getElementById('bookMsg').innerText = "Sahi Guest Name, Room (101/102/103) aur Days daalo!";
+        return;
+      }
+      bookings[room] = { name, days };
+      document.getElementById('bookMsg').style.color = "green";
+      document.getElementById('bookMsg').innerText = "Booked Room " + room + " for " + name + " (" + days + " days)!";
+    }
+
+    function checkout() {
+      let room = document.getElementById('outRoom').value.trim();
+      let days = parseInt(document.getElementById('outDays').value, 10);
+      if (!rates[room] || !days || days < 1) {
+        document.getElementById('billMsg').style.color = "red";
+        document.getElementById('billMsg').innerText = "Sahi Room Number aur Stayed Days daalo!";
+        return;
+      }
+      let guest = bookings[room] ? bookings[room].name : "Guest";
+      let total = rates[room] * days;
+      delete bookings[room];
+      document.getElementById('billMsg').style.color = "#111";
+      document.getElementById('billMsg').innerText = "Checkout Complete (" + guest + ") | Room " + room + " | " + days + " nights | Total Bill: Rs. " + total;
+    }
+  </script>
+</body>
+</html>
